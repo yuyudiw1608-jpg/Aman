@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Aman: Keamanan Informasi dan Literasi Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#F2F6F4;--panel:#FFFFFF;--ink:#14212B;--muted:#4D6270;--line:#CBD8D2;--blue:#1F5FBF;--orange:#B85A0B;--green:#1B7A4F;--red:#B8312F;--soft:#E6EEF9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1920;--panel:#16252E;--ink:#E7EEF2;--muted:#9FB3BF;--line:#2A3D4A;--blue:#7DB0FF;--orange:#F0A154;--green:#52C690;--red:#FF8584;--soft:#1C3040;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1920;--panel:#16252E;--ink:#E7EEF2;--muted:#9FB3BF;--line:#2A3D4A;--blue:#7DB0FF;--orange:#F0A154;--green:#52C690;--red:#FF8584;--soft:#1C3040;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:700}
+.lead{color:var(--muted);margin:10px 0 18px;max-width:60ch}
+.cable{display:flex;gap:6px;margin:0 0 16px}.cable i{height:6px;flex:1;border-radius:3px}
+.cable i:nth-child(1){background:var(--orange)}.cable i:nth-child(2){background:var(--green)}.cable i:nth-child(3){background:var(--blue)}.cable i:nth-child(4){background:var(--red)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+nav button{flex:0 0 auto;font:600 15px "Source Sans 3",sans-serif;padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] nav button[aria-selected="true"],:root:not([data-theme="light"]) nav button[aria-selected="true"]{color:#0E1920}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) nav button[aria-selected="true"]{color:#fff}}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+section[hidden]{display:none}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.cia{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 18px}
+.cia div{border-left:5px solid var(--blue);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0}
+.cia div:nth-child(2){border-color:var(--green)}.cia div:nth-child(3){border-color:var(--orange)}
+.cia p{margin:4px 0 0;font-size:16px}
+.msg{background:var(--soft);border-radius:8px;padding:14px;margin:12px 0;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opts button,.act{font:600 16px "Source Sans 3",sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;text-align:left}
+.opts button:hover:not(:disabled),.act:hover{background:var(--soft)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{margin:10px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.meta{color:var(--muted);font-size:15px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;font:400 17px "Source Sans 3",sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--red);transition:width .25s,background .25s}
+ul.chk{list-style:none;padding:0;margin:10px 0}ul.chk li{padding:3px 0 3px 26px;position:relative;color:var(--muted)}
+ul.chk li::before{content:"\2715";position:absolute;left:0;color:var(--red);font-weight:700}
+ul.chk li.y{color:var(--ink)}ul.chk li.y::before{content:"\2713";color:var(--green)}
+.row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.row input{margin-top:6px;width:20px;height:20px}
+.row label{margin:0;font-weight:400}
+.big{font:700 40px "Bricolage Grotesque",sans-serif}
+.warn{font-size:15px;color:var(--muted);border-left:4px solid var(--orange);padding-left:10px;margin:12px 0}
+footer{margin-top:22px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="cable" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h1>Lab Aman</h1>
+<p class="lead">Belajar keamanan informasi dan literasi digital lewat latihan singkat. Dasar-Dasar TJKT, Fase E, kelas X.</p>
+<nav role="tablist" aria-label="Modul">
+<button role="tab" aria-selected="true" data-t="p1">Konsep</button>
+<button role="tab" aria-selected="false" data-t="p2">Uji pesan</button>
+<button role="tab" aria-selected="false" data-t="p3">Kata sandi</button>
+<button role="tab" aria-selected="false" data-t="p4">Amankan router</button>
+<button role="tab" aria-selected="false" data-t="p5">Kuis</button>
+</nav>
+
+<section id="p1">
+<h2>Tiga prinsip keamanan informasi</h2>
+<div class="cia">
+<div><h3>Kerahasiaan</h3><p>Hanya pihak yang berhak yang dapat mengakses informasi.</p></div>
+<div><h3>Integritas</h3><p>Informasi tidak diubah tanpa izin dan tetap akurat.</p></div>
+<div><h3>Ketersediaan</h3><p>Informasi dan layanan bisa diakses saat dibutuhkan.</p></div>
+</div>
+<h3>Ancaman umum (ketuk untuk membuka)</h3>
+<details><summary>Malware</summary><p>Perangkat lunak berbahaya yang merusak atau mencuri data. Contoh: ransomware yang mengunci file lalu meminta tebusan.</p></details>
+<details><summary>Phishing</summary><p>Pesan atau situs palsu yang menipu korban agar menyerahkan data atau membuka tautan berbahaya. Cirinya: mendesak, hadiah tidak wajar, meminta kata sandi atau kode OTP.</p></details>
+<details><summary>Rekayasa sosial</summary><p>Manipulasi psikologis agar korban menuruti permintaan pelaku, misalnya penelepon yang mengaku petugas dan meminta kode OTP.</p></details>
+<details><summary>Akses tidak sah</summary><p>Pihak yang tidak berhak masuk ke akun, perangkat, atau jaringan, misalnya karena kata sandi lemah atau kredensial bawaan tidak diganti.</p></details>
+<details><summary>Membaca lateral</summary><p>Saat ragu pada sebuah klaim, buka tab baru, cari tahu siapa pembuatnya, lalu bandingkan dengan sumber terpercaya lain sebelum membagikan.</p></details>
+</section>
+
+<section id="p2" hidden>
+<h2>Uji pesan: phishing atau aman?</h2>
+<p class="meta">Semua pesan di sini fiktif. Putuskan, lalu baca alasannya.</p>
+<div id="q2"></div>
+</section>
+
+<section id="p3" hidden>
+<h2>Penguji kata sandi</h2>
+<p class="warn">Penilaian berjalan di perangkatmu dan tidak dikirim ke mana pun. Tetap jangan mengetik kata sandi aslimu. Coba contoh seperti “Sapi-Hijau-Menari-Bulan-47”.</p>
+<label for="pw">Coba kata sandi</label>
+<input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik contoh kata sandi">
+<div class="bar" aria-hidden="true"><span id="pwb"></span></div>
+<div id="pwl" class="big" style="font-size:22px" aria-live="polite">Belum ada isian</div>
+<ul class="chk" id="pwc"></ul>
+<p class="meta">Frasa sandi panjang yang unik untuk tiap akun, ditambah autentikasi berlapis, jauh lebih sulit dibobol daripada kata sandi pendek yang rumit.</p>
+</section>
+
+<section id="p4" hidden>
+<h2>Amankan router sekolah</h2>
+<p class="meta">Router sekolah fiktif ini masih memakai pengaturan bawaan. Ubah pengaturannya dan lihat skor keamanannya.</p>
+<div class="row"><input type="checkbox" id="c1"><label for="c1">Ganti nama pengguna dan kata sandi bawaan perangkat</label></div>
+<label for="enc">Enkripsi Wi-Fi</label>
+<select id="enc"><option value="0">Terbuka (tanpa enkripsi)</option><option value="20">WPA2</option><option value="25">WPA3</option></select>
+<label for="fw">Aturan firewall</label>
+<select id="fw"><option value="0">Izinkan semua lalu lintas</option><option value="20">Izinkan yang diperlukan, blokir sisanya</option></select>
+<div class="row"><input type="checkbox" id="c2"><label for="c2">Perbarui firmware perangkat</label></div>
+<div class="row"><input type="checkbox" id="c3"><label for="c3">Pisahkan jaringan tamu dari jaringan utama</label></div>
+<div class="big" id="sc" aria-live="polite">0</div>
+<div class="bar" aria-hidden="true"><span id="scb"></span></div>
+<div id="sct" class="fb"></div>
+</section>
+
+<section id="p5" hidden>
+<h2>Kuis ringkas</h2>
+<p class="meta">Lima soal untuk mengecek pemahamanmu.</p>
+<div id="q5"></div>
+</section>
+
+<footer>Media pembelajaran untuk Dasar-Dasar TJKT Fase E, mengacu pada Capaian Pembelajaran dalam Keputusan Kepala BSKAP Nomor 046/H/KR/2025. Latihan ini hanya simulasi.</footer>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var tabs=document.querySelectorAll('nav button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('section').forEach(function(s){s.hidden=s.id!==b.dataset.t});
+});});
+
+function quiz(el,items,labelQ){
+var i=0,score=0,done=false;
+function draw(){
+if(i>=items.length){
+el.innerHTML='<div class="big">'+score+' / '+items.length+'</div><p>'+(score===items.length?'Sempurna. Kamu siap menerapkannya.':score>=Math.ceil(items.length*0.6)?'Bagus. Baca ulang bagian yang masih keliru.':'Pelajari lagi tab Konsep, lalu coba lagi.')+'</p><button class="act" id="rs">Ulangi</button>';
+$('#rs').onclick=function(){i=0;score=0;draw()};return}
+var it=items[i];done=false;
+el.innerHTML='<p class="meta">Soal '+(i+1)+' dari '+items.length+'</p><div class="msg">'+it.q+'</div><div class="opts">'+it.o.map(function(o,k){return '<button data-k="'+k+'">'+o+'</button>'}).join('')+'</div><div id="fb" aria-live="polite"></div>';
+el.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){
+if(done)return;done=true;var k=+b.dataset.k,ok=k===it.a;if(ok)score++;
+el.querySelectorAll('.opts button').forEach(function(x,j){x.disabled=true;if(j===it.a)x.classList.add('ok');else if(j===k)x.classList.add('no')});
+$('#fb').innerHTML='<div class="fb"><strong>'+(ok?'Tepat.':'Belum tepat.')+'</strong> '+it.w+'</div><button class="act" id="nx">'+(i===items.length-1?'Lihat skor':'Soal berikutnya')+'</button>';
+$('#nx').onclick=function(){i++;draw()};
+}});
+}
+draw();
+}
+
+quiz($('#q2'),[
+{q:'SMS: “Selamat! Nomormu terpilih menerima hadiah Rp5.000.000. Klik hadiah-cepat.example dalam 1 jam dan kirim kode OTP.”',o:['Phishing','Aman'],a:0,w:'Hadiah tidak wajar, batas waktu mendesak, tautan tidak resmi, dan permintaan kode OTP adalah tanda khas phishing.'},
+{q:'Email dari alamat sekolah: “Jadwal ujian semester sudah diunggah. Buka portal sekolah lewat alamat yang biasa kamu pakai.” Tidak ada tautan dan tidak ada permintaan data.',o:['Phishing','Aman'],a:1,w:'Pesan ini tidak meminta data, tidak membawa tautan, dan mengarahkanmu ke jalur resmi yang sudah kamu kenal.'},
+{q:'Pesan: “Akunmu akan DIBLOKIR hari ini! Verifikasi di akun-aman.example/login dan masukkan kata sandimu.”',o:['Phishing','Aman'],a:0,w:'Ancaman pemblokiran, alamat situs yang bukan milik layanan resmi, dan permintaan kata sandi. Buka aplikasi resminya langsung untuk memeriksa.'},
+{q:'Pesan dari wali kelas di grup kelas resmi: “Besok praktik jaringan di Lab 2 pukul 08.00. Bawa kabel LAN.”',o:['Phishing','Aman'],a:1,w:'Pengirim dikenal, saluran resmi, isi sesuai konteks, dan tidak meminta data pribadi.'}
+]);
+
+quiz($('#q5'),[
+{q:'Prinsip keamanan informasi yang memastikan hanya pihak berhak yang dapat mengakses informasi adalah ...',o:['Kerahasiaan','Integritas','Ketersediaan','Kecepatan'],a:0,w:'Itu kerahasiaan (confidentiality).'},
+{q:'Seseorang menelepon, mengaku petugas layanan, lalu meminta kode OTP korban. Ancaman ini termasuk ...',o:['Malware','Rekayasa sosial','Gangguan listrik','Kerusakan kabel'],a:1,w:'Pelaku memanipulasi korban secara psikologis, bukan menyerang perangkat lunak.'},
+{q:'Data nilai pada file sekolah diubah oleh orang yang tidak berwenang. Prinsip yang terganggu adalah ...',o:['Kerahasiaan','Integritas','Ketersediaan','Portabilitas'],a:1,w:'Data berubah tanpa izin, jadi integritasnya terganggu.'},
+{q:'Situs sekolah tidak dapat diakses saat ujian karena dibanjiri permintaan berlebihan. Prinsip yang terganggu adalah ...',o:['Kerahasiaan','Integritas','Ketersediaan','Autentikasi'],a:2,w:'Layanan tidak bisa diakses saat dibutuhkan, itu gangguan ketersediaan.'},
+{q:'Langkah awal dalam membaca lateral adalah ...',o:['Membaca halaman itu berulang-ulang','Membuka tab baru dan mencari tahu pembuat serta sumber informasinya','Menghitung jumlah komentar','Langsung membagikan informasi'],a:1,w:'Periksa dari luar halaman: siapa pembuatnya dan apa kata sumber lain.'}
+]);
+
+var pw=$('#pw');
+var common=['123456','12345678','password','qwerty','abc123','111111','admin','123456789','iloveyou'];
+function pwCheck(){
+var v=pw.value,len=v.length>=12,cls=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(function(r){return r.test(v)}).length>=3,
+com=v&&!common.some(function(c){return v.toLowerCase().indexOf(c)>-1}),rep=v&&!/(.)\1{2,}/.test(v);
+var items=[[len,'Panjang minimal 12 karakter'],[cls,'Memuat minimal tiga jenis karakter (huruf kecil, huruf besar, angka, simbol)'],[com,'Tidak memuat kata sandi umum seperti 123456 atau password'],[!!rep,'Tidak ada karakter yang diulang tiga kali berturut-turut']];
+var n=items.filter(function(x){return x[0]}).length;
+$('#pwc').innerHTML=items.map(function(x){return '<li class="'+(x[0]?'y':'')+'">'+x[1]+'</li>'}).join('');
+var b=$('#pwb');b.style.width=(v?n*25:0)+'%';b.style.background=n>=4?'var(--green)':n>=2?'var(--orange)':'var(--red)';
+$('#pwl').textContent=!v?'Belum ada isian':n>=4?'Kuat':n>=2?'Sedang':'Lemah';
+}
+pw.addEventListener('input',pwCheck);pwCheck();
+
+var ids=['c1','enc','fw','c2','c3'];
+function sim(){
+var s=(ids[0]&&$('#c1').checked?25:0)+(+$('#enc').value)+(+$('#fw').value)+($('#c2').checked?15:0)+($('#c3').checked?15:0);
+$('#sc').textContent=s;
+var b=$('#scb');b.style.width=s+'%';b.style.background=s>=80?'var(--green)':s>=50?'var(--orange)':'var(--red)';
+var r=[];
+if(!$('#c1').checked)r.push('Kredensial bawaan mudah ditebak. Ganti nama pengguna dan kata sandinya.');
+if($('#enc').value==='0')r.push('Wi-Fi tanpa enkripsi membuat lalu lintas mudah disadap. Pilih WPA2 atau WPA3.');
+if($('#fw').value==='0')r.push('Firewall mengizinkan semua lalu lintas. Izinkan hanya yang diperlukan.');
+if(!$('#c2').checked)r.push('Firmware lama dapat memuat celah keamanan yang sudah diketahui.');
+if(!$('#c3').checked)r.push('Tanpa jaringan tamu, perangkat pengunjung berada satu jaringan dengan perangkat sekolah.');
+$('#sct').innerHTML=r.length?'<strong>'+(s>=50?'Cukup, masih ada celah.':'Rentan.')+'</strong><ul style="margin:6px 0 0;padding-left:20px">'+r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<strong>Kuat.</strong> Semua pengaturan dasar sudah diterapkan. Tetap pantau dan perbarui secara berkala.';
+}
+['c1','enc','fw','c2','c3'].forEach(function(i){$('#'+i).addEventListener('change',sim)});sim();
+})();
+</script>
+</body>
+</html>
